@@ -25,7 +25,7 @@ Fixed::~Fixed()
 Fixed::Fixed(const Fixed& other)
 {
 	std::cout << "Copy constructor called" << std::endl;
-	x = other.x;
+	*this = other;
 }
 
 Fixed& Fixed::operator=(const Fixed& other)
