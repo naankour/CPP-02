@@ -46,25 +46,34 @@ int Fixed::getRawBits(void) const
 	return (value);
 }
 
-
-float Fixed::toFloat( void ) const
+float Fixed::toFloat(void ) const
 {
-
+	float	temp;
+	temp = ((float)value / (1 << fractionnalBits));
+	return (temp);
 }
 
 int Fixed::toInt( void ) const
 {
-
+	int	temp;
+	temp = value >> fractionnalBits;
+	return (temp);
 }
 
 Fixed::Fixed(const int val)
 {
 	std::cout << "Int constructor called" << std::endl;
+	value = val << fractionnalBits;
 }
 
 Fixed::Fixed(const float val)
 {
 	std::cout << "Float constructor called" << std::endl;
+	value = roundf(val * (1 << fractionnalBits));
 }
 
-
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed)
+{
+	out << fixed.toFloat();
+	return (out);
+}

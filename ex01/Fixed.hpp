@@ -13,18 +13,20 @@
 #pragma once
 
 #include <iostream>
+#include <ostream>
+#include <cmath>
 
 class Fixed
 {
 	private:
 		int					value;
-		static const int	fractionnalBits;
+		static const int	fractionnalBits = 8;
 	public:
 		Fixed();
 		~Fixed();
 		Fixed(const Fixed& other);
 		Fixed& operator=(const Fixed& other);
-
+		
 		Fixed(const int val);
 		Fixed(const float val);
 
@@ -34,3 +36,5 @@ class Fixed
 		int getRawBits(void) const;
 		void setRawBits(int const raw);
 };
+
+std::ostream& operator<<(std::ostream& out, const Fixed& fixed);
